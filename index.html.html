@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chúc mừng năm mới 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #140d1c; font-family: 'Dancing Script', cursive; }
+  canvas { position: fixed; inset: 0; }
+  h1 { position: fixed; inset: 40% 0 auto; margin: 0; text-align: center; color: #fff;
+       font-size: clamp(34px, 7vw, 72px); text-shadow: 0 0 20px #ff4f9a; pointer-events: none; }
+  .chuc { position: fixed; top: 100%; white-space: nowrap; color: #ffe3ef;
+          font-size: clamp(17px, 2.5vw, 26px); padding: 8px 22px; border-radius: 99px;
+          border: 2px solid #ff8fc0; background: rgba(60, 15, 40, .65);
+          box-shadow: 0 0 18px #ff4f9a, inset 0 0 10px #ff4f9a;
+          animation: bay linear forwards; }
+  @keyframes bay { to { transform: translateY(calc(-100vh - 100px)); } }
+</style>
+
+
+<style>
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: #f3f4f6;
+}
+
+.card {
+  padding: 28px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 10px 30px rgb(15 23 42 / 12%);
+}
+
+button {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #ec4899;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+</style>
+</head>
+<body>
+<canvas id="phao"></canvas>
+<h1>Chúc mừng năm mới 2027</h1>
+
+<script>
+// ===== SỬA LỜI CHÚC Ở ĐÂY =====
+const loiChuc = [
+  "Chúc bạn năm mới đầy may mắn, hạnh phúc 🚀",
+  "Khỏe mạnh và tràn đầy năng lượng 💪",
+  "Mọi khó khăn năm cũ sẽ qua đi 🎉✨",
+  "Tiền vào như nước 💰",
+  "Học đâu hiểu đó 📚",
+  "Gia đình ấm êm, hạnh phúc ❤️",
+  "Luôn vui vẻ, gặp nhiều may mắn",
+  "An khang thịnh vượng",
+  "from - Xuan Nghi-"
+];
+
+// ----- Lời chúc bay lên -----
+let thuTu = 0;
+function taoLoiChuc() {
+  if (document.hidden) return;
+  const the = document.createElement("div");
+  the.className = "chuc";
+  the.textContent = loiChuc[thuTu++ % loiChuc.length];
+  document.body.appendChild(the);
+  const choTrong = Math.max(0, innerWidth - the.offsetWidth);
+  the.style.left = Math.random() * choTrong + "px";
+  the.style.animationDuration = 7 + Math.random() * 4 + "s"; // càng nhỏ bay càng nhanh
+  the.addEventListener("animationend", () => the.remove());
+}
+taoLoiChuc();
+setInterval(taoLoiChuc, 900); // bao lâu ra một lời chúc (mili giây)
+
+// ----- Pháo hoa -----
+const c = document.getElementById("phao");
+const ve = c.getContext("2d");
+function doiCo() { c.width = innerWidth; c.height = innerHeight; }
+addEventListener("resize", doiCo);
+doiCo();
+
+let tenLua = [], tia = [];
+function ban(x = Math.random() * c.width, dich = c.height * (0.1 + Math.random() * 0.4)) {
+  tenLua.push({ x, y: c.height, dich, mau: Math.random() * 360 });
+}
+function no(p) {
+  for (let i = 0; i < 70; i++) {
+    const goc = Math.random() * Math.PI * 2, luc = Math.random() * 5;
+    tia.push({ x: p.x, y: p.y, vx: Math.cos(goc) * luc, vy: Math.sin(goc) * luc, doi: 1, mau: p.mau });
+  }
+}
+function cham(x, y, mau, doMo) {
+  ve.fillStyle = `hsla(${mau}, 100%, 70%, ${doMo})`;
+  ve.beginPath();
+  ve.arc(x, y, 2, 0, Math.PI * 2);
+  ve.fill();
+}
+function chay() {
+  ve.fillStyle = "rgba(20, 13, 28, 0.2)"; // tạo vệt đuôi
+  ve.fillRect(0, 0, c.width, c.height);
+  tenLua = tenLua.filter(p => {
+    p.y -= 8;
+    cham(p.x, p.y, p.mau, 1);
+    if (p.y > p.dich) return true;
+    no(p);
+    return false;
+  });
+  tia = tia.filter(t => {
+    t.x += t.vx; t.y += t.vy;
+    t.vy += 0.05; t.vx *= 0.98; t.doi -= 0.012;
+    cham(t.x, t.y, t.mau, t.doi);
+    return t.doi > 0;
+  });
+  requestAnimationFrame(chay);
+}
+chay();
+setInterval(() => { if (!document.hidden) ban(); }, 700);
+addEventListener("click", e => ban(e.clientX, e.clientY)); // bấm để bắn thêm
+</script>
+
+<script>
+/*codeutility-script*/
+const button = document.querySelector('#like');
+const count = document.querySelector('#count');
+let likes = 0;
+
+button.addEventListener('click', () => {
+  likes += 1;
+  count.textContent = likes;
+  console.log('liked', likes);
+});
+
+</script>
+</body>
+</html>
